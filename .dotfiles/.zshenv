@@ -37,5 +37,8 @@ export EDITOR="vim"
 # Manual sections to search and in what order.
 export MANSECT="5:1:8:3:0:2:4:9:6:7"
 
-# The name of the program used to display the manual page.
+# Pager to use.
 export PAGER="less"
+
+# Do not pipe output into a pager.
+export SYSTEMD_PAGER="cat"
