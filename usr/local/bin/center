@@ -11,7 +11,7 @@ menu () {
         -s F5F5DCFF
     )
 
-    pgrep -x wmenu-run || wmenu-run "${options[@]}"
+    pkill -x wmenu-run || wmenu-run "${options[@]}"
 }
 
 mike () {
