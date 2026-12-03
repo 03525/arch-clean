@@ -11,7 +11,7 @@ y=0
 history=100000
 
 [font.normal]
-family="MesloLGMDZ Nerd Font Mono"
+family="MesloLGS Nerd Font Mono"
 
 [font.bold]
 style="Bold"
