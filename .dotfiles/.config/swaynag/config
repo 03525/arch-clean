@@ -29,7 +29,7 @@ edge=top
 layer=overlay
 
 # Set the font to use.
-font=monospace Bold 10
+font=Monospace Bold 10
 
 [error]
 # The background color for swaynag.
