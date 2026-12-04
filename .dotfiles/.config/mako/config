@@ -20,7 +20,7 @@ sort=+time
 # on-notify=none
 
 # Set font to font.
-font=Noto Sans Mono 10
+# font=monospace 10
 
 # Set background color to color.
 background-color=#000000FF
