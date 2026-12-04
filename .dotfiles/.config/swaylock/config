@@ -26,7 +26,7 @@ key-hl-color=006666FF
 caps-lock-key-hl-color=006666FF
 
 # Set the font of the text.
-font=JetBrains Mono NL
+font=monospace
 
 # Set a fixed font size for the indicator text.
 font-size=24
