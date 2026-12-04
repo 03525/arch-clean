@@ -4,7 +4,7 @@ menu () {
     options=(
         -b
         -i
-        -f "JetBrains Mono NL Bold 10"
+        -f "monospace Bold 10"
         -N 2F4F4FFF
         -n 000000FF
         -S 000000FF
