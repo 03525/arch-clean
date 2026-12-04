@@ -221,7 +221,7 @@ echo "$pass_root" | passwd --root=/mnt -s
 systemctl --root=/mnt mask ctrl-alt-del.target debug-shell.service
 
 # Enable units
-systemctl --root=/mnt enable fstrim.timer NetworkManager.service reflector.timer systemd-timesyncd.service ufw.service
+systemctl --root=/mnt enable fstrim.timer NetworkManager.service reflector.timer systemd-timesyncd.service
 
 # Install systemd-boot into the EFI system partition
 bootctl --esp-path=/mnt/boot install
@@ -246,9 +246,4 @@ locale-gen
 
 # Generate initramfs images based on all existing presets
 mkinitcpio -P
-
-# ufw
-ufw default deny incoming
-ufw default allow outgoing
-ufw enable
 EOF
