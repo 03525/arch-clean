@@ -206,7 +206,7 @@ done
 # Generate an fstab file
 genfstab -U /mnt > /mnt/etc/fstab
 
-mount -m -o bind .dotfiles /mnt/etc/skel
+mount -m -o bind .home /mnt/etc/skel
 
 # Create a new user
 useradd --root=/mnt -m -s /usr/bin/zsh -G wheel "$username"
