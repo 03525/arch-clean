@@ -66,8 +66,8 @@ else
     username=$1
 fi
 
-password=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "Enter a password")
-passwoRd=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "Enter a password (root)")
+password=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "Password:")
+passwoRd=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "Password (root):")
 
 if [[ -z $password || -z $passwoRd ]]
 then
