@@ -104,6 +104,15 @@ done
 
 linger reflector.service archlinux-keyring-wkd-sync.timer archlinux-keyring-wkd-sync.service
 
+# Total usable memory in kibibytes
+memory=$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)
+
+# Logical sector size in bytes
+ss=$(blockdev --getss "$block")
+
+# Swap partition size in sectors
+sectors=$(( (memory * 1024 * 2 + ss - 1) / (ss) ))
+
 # Destroy the GPT and MBR data structures
 sgdisk -Z "$block"
 
@@ -113,7 +122,7 @@ label: gpt
 unit: sectors
 
 type=U,start=,size=1GiB
-type=S,start=,size=8GiB
+type=S,start=,size=$sectors
 type=L,start=,size=
 EOF
 
