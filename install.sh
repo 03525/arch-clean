@@ -46,7 +46,7 @@ fi
 
 if [[ ! -f packages ]]
 then
-    echo "File 'packages' not found."
+    echo "File not found: packages"
     exit 1
 else
     mapfile -t packages < packages
