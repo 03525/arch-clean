@@ -14,22 +14,25 @@ indicator-caps-lock
 color=000000FF
 
 # Set the color of the backspace highlight segments.
-bs-hl-color=006666FF
+bs-hl-color=000000FF
 
 # Set the color of the backspace highlight segments when Caps Lock is active.
-caps-lock-bs-hl-color=006666FF
+caps-lock-bs-hl-color=000000FF
 
 # Set the color of the key press highlight segments.
-key-hl-color=006666FF
+key-hl-color=000000FF
 
 # Set the color of the key press highlight segments when Caps Lock is active.
-caps-lock-key-hl-color=006666FF
+caps-lock-key-hl-color=000000FF
 
 # Set the font of the text.
 font=monospace
 
 # Set a fixed font size for the indicator text.
 font-size=24
+
+# Set the indicator to show even if idle.
+indicator-idle-visible
 
 # Set the indicator radius.
 indicator-radius=100
@@ -65,19 +68,19 @@ layout-text-color=F5F5DCFF
 line-uses-inside
 
 # Set the color of the ring of the indicator when typing or idle.
-ring-color=2F4F4FFF
+ring-color=000000FF
 
 # Set the color of the ring of the indicator when cleared.
-ring-clear-color=2F4F4FFF
+ring-clear-color=000000FF
 
 # Set the color of the ring of the indicator when Caps Lock is active.
-ring-caps-lock-color=2F4F4FFF
+ring-caps-lock-color=000000FF
 
 # Set the color of the ring of the indicator when verifying.
-ring-ver-color=2F4F4FFF
+ring-ver-color=000000FF
 
 # Set the color of the ring of the indicator when invalid.
-ring-wrong-color=2F4F4FFF
+ring-wrong-color=000000FF
 
 # Set the color of the lines that separate highlight segments.
 separator-color=000000FF
