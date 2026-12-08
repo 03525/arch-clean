@@ -77,7 +77,7 @@ fi
 
 lsblk
 
-select block in $(lsblk -dnp -o NAME -Q 'RO == 0 && TYPE == "disk"')
+select block in $(lsblk -dnpr -o NAME -Q 'RO == 0 && TYPE == "disk"')
 do
     if [[ -b $block ]]
     then
