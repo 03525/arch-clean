@@ -230,7 +230,7 @@ echo "$pass_root" | passwd --root=/mnt -s
 systemctl --root=/mnt mask ctrl-alt-del.target debug-shell.service
 
 # Enable units
-systemctl --root=/mnt enable fstrim.timer NetworkManager.service reflector.timer systemd-timesyncd.service
+systemctl --root=/mnt enable fstrim.timer NetworkManager.service reflector.timer systemd-timesyncd.service upower.service
 
 # Install systemd-boot into the EFI system partition
 bootctl --esp-path=/mnt/boot install
