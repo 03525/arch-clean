@@ -19,7 +19,7 @@ trap atexit EXIT
 linger () {
     for unit
     do
-        echo "Waiting for $unit to complete..."
+        echo "waiting for $unit to complete..."
 
         case $unit in
             *.timer)
@@ -40,13 +40,13 @@ linger () {
 
 if [[ ! -d /sys/firmware/efi ]]
 then
-    echo "System is not booted in UEFI mode."
+    echo "system is not booted in uefi mode"
     exit 1
 fi
 
 if [[ ! -f packages ]]
 then
-    echo "File not found: packages"
+    echo "file not found: packages"
     exit 1
 else
     mapfile -t packages < packages
@@ -54,24 +54,23 @@ fi
 
 if (( $# != 1 ))
 then
-    echo "Usage: $0 USERNAME"
+    echo "usage: $0 USERNAME"
     exit 1
 fi
 
 if [[ ! $1 =~ ^[abcdefghijklmnopqrstuvwxyz]{2,32}$ ]]
 then
-    echo "Login entry is invalid."
+    echo "login entry is invalid"
     exit 1
 else
     username=$1
 fi
 
-password=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "Password ($username):")
-passwoRd=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "Password (root):")
+password=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "password for ${username}:")
 
-if [[ -z $password || -z $passwoRd ]]
+if [[ -z $password ]]
 then
-    echo "Empty passwords are not allowed."
+    echo "empty password is not allowed"
     exit 1
 fi
 
@@ -95,7 +94,7 @@ do
     fi
 done || exit 1
 
-echo "Starting sanity checks..."
+echo "starting sanity checks..."
 
 while [[ $(timedatectl --no-pager --value --property=NTPSynchronized show) != yes ]]
 do
@@ -219,9 +218,6 @@ useradd --root=/mnt -m -s /usr/bin/zsh -G wheel "$username"
 
 # Change user password
 echo "$password" | passwd --root=/mnt -s "$username"
-
-# Change user password (root)
-echo "$passwoRd" | passwd --root=/mnt -s
 
 # Mask units
 systemctl --root=/mnt mask ctrl-alt-del.target debug-shell.service
