@@ -66,10 +66,10 @@ else
     username=$1
 fi
 
-pass_user=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "Enter a password (user)")
-pass_root=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "Enter a password (root)")
+password=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "Enter a password")
+passwoRd=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "Enter a password (root)")
 
-if [[ -z $pass_user || -z $pass_root ]]
+if [[ -z $password || -z $passwoRd ]]
 then
     echo "Empty passwords are not allowed."
     exit 1
@@ -217,11 +217,11 @@ mount -m -o bind .home /mnt/etc/skel
 # Create a new user
 useradd --root=/mnt -m -s /usr/bin/zsh -G wheel "$username"
 
-# Change user password (user)
-echo "$pass_user" | passwd --root=/mnt -s "$username"
+# Change user password
+echo "$password" | passwd --root=/mnt -s "$username"
 
 # Change user password (root)
-echo "$pass_root" | passwd --root=/mnt -s
+echo "$passwoRd" | passwd --root=/mnt -s
 
 # Mask units
 systemctl --root=/mnt mask ctrl-alt-del.target debug-shell.service
