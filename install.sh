@@ -44,14 +44,6 @@ then
     exit 1
 fi
 
-if [[ ! -f packages ]]
-then
-    echo "file not found: packages"
-    exit 1
-else
-    mapfile -t packages < packages
-fi
-
 if (( $# != 1 ))
 then
     echo "usage: $0 USERNAME"
@@ -194,7 +186,7 @@ then
     packages+=(intel-ucode)
 fi
 
-while ! pacstrap -K /mnt base linux-firmware "${packages[@]}"
+while ! pacstrap -K /mnt "${packages[@]}" - < packages
 do
     if ! read -r
     then
