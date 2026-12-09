@@ -1,5 +1,6 @@
 adwaita-cursors
 alacritty
+base
 breeze-gtk
 firefox
 flameshot
@@ -15,6 +16,7 @@ less
 libnotify
 libqalculate
 libreoffice-fresh
+linux-firmware
 mako
 man-db
 man-pages
