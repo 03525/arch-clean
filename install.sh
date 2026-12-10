@@ -9,88 +9,88 @@ BASH_XTRACEFD=3
 set -o xtrace -o errexit -o pipefail
 
 atexit () {
-    set +o xtrace
-    unset BASH_XTRACEFD
-    exec 3>&-
+        set +o xtrace
+        unset BASH_XTRACEFD
+        exec 3>&-
 }
 
 trap atexit EXIT
 
 linger () {
-    for unit
-    do
-        echo "waiting for $unit to complete..."
+        for unit
+        do
+                echo "waiting for $unit to complete..."
 
-        case $unit in
-            *.timer)
-                while [[ -z $(systemctl --no-pager --value --property=ActiveEnterTimestamp show "$unit") ]]
-                do
-                    sleep 1
-                done
-                ;;
-            *.service)
-                while [[ ! $(systemctl --no-pager --value --property=SubState show "$unit") =~ ^(dead|exited)$ ]]
-                do
-                    sleep 1
-                done
-                ;;
-        esac
-    done
+                case $unit in
+                        *.timer)
+                                while [[ -z $(systemctl --no-pager --value --property=ActiveEnterTimestamp show "$unit") ]]
+                                do
+                                        sleep 1
+                                done
+                                ;;
+                        *.service)
+                                while [[ ! $(systemctl --no-pager --value --property=SubState show "$unit") =~ ^(dead|exited)$ ]]
+                                do
+                                        sleep 1
+                                done
+                                ;;
+                esac
+        done
 }
 
 if [[ ! -d /sys/firmware/efi ]]
 then
-    echo "system is not booted in uefi mode"
-    exit 1
+        echo "system is not booted in uefi mode"
+        exit 1
 fi
 
 if (( $# != 1 ))
 then
-    echo "usage: $0 USERNAME"
-    exit 1
+        echo "usage: $0 USERNAME"
+        exit 1
 fi
 
 if [[ ! $1 =~ ^[abcdefghijklmnopqrstuvwxyz]{2,32}$ ]]
 then
-    echo "login entry is invalid"
-    exit 1
+        echo "login entry is invalid"
+        exit 1
 else
-    username=$1
+        username=$1
 fi
 
 password=$(systemd-ask-password --timeout=0 --echo=yes --emoji=no "password for ${username}:")
 
 if [[ -z $password ]]
 then
-    echo "empty password is not allowed"
-    exit 1
+        echo "empty password is not allowed"
+        exit 1
 fi
 
 lsblk
 
 select block in $(lsblk -dnpr -o NAME -Q 'RO == 0 && TYPE == "disk"')
 do
-    if [[ -b $block ]]
-    then
-        break
-    fi
+        if [[ -b $block ]]
+        then
+                break
+        fi
 done || exit 1
 
 select kernel in linux linux-hardened linux-lts linux-rt linux-rt-lts linux-zen
 do
-    if [[ -n $kernel ]]
-    then
-        packages+=("$kernel")
-        packages+=("$kernel"-headers)
-        break
-    fi
+        if [[ -n $kernel ]]
+        then
+                packages+=("$kernel")
+                packages+=("$kernel"-headers)
+                break
+        fi
 done || exit 1
 
 echo "starting sanity checks..."
 
 while [[ $(timedatectl --no-pager --value --property=NTPSynchronized show) != yes ]]
 do
-    sleep 1
+        sleep 1
 done
 
 linger reflector.service archlinux-keyring-wkd-sync.timer archlinux-keyring-wkd-sync.service
@@ -132,66 +132,66 @@ swapon "$S"
 
 for device in /sys/bus/pci/devices/*
 do
-    if [[ $(< "$device"/class) == 0x03* ]]
-    then
-        case $(< "$device"/vendor) in
-            0x1002)
-                # Advanced Micro Devices, Inc. [AMD/ATI]
-                packages+=(mesa)
-                packages+=(vulkan-radeon)
-                packages+=(xf86-video-amdgpu)
-                ;;
-            0x10de)
-                # NVIDIA Corporation
-                packages+=(dkms)
-                packages+=(nvidia-open-dkms)
-                packages+=(libva-nvidia-driver)
-                ;;
-            0x15ad)
-                # VMware
-                packages+=(mesa)
-                ;;
-            0x8086)
-                # Intel Corporation
-                packages+=(mesa)
-                packages+=(libvpl)
-                packages+=(vpl-gpu-rt)
-                packages+=(vulkan-intel)
-                packages+=(intel-media-driver)
-                packages+=(libva-intel-driver)
-                ;;
-        esac
-    fi
+        if [[ $(< "$device"/class) == 0x03* ]]
+        then
+                case $(< "$device"/vendor) in
+                        0x1002)
+                                # Advanced Micro Devices, Inc. [AMD/ATI]
+                                packages+=(mesa)
+                                packages+=(vulkan-radeon)
+                                packages+=(xf86-video-amdgpu)
+                                ;;
+                        0x10de)
+                                # NVIDIA Corporation
+                                packages+=(dkms)
+                                packages+=(nvidia-open-dkms)
+                                packages+=(libva-nvidia-driver)
+                                ;;
+                        0x15ad)
+                                # VMware
+                                packages+=(mesa)
+                                ;;
+                        0x8086)
+                                # Intel Corporation
+                                packages+=(mesa)
+                                packages+=(libvpl)
+                                packages+=(vpl-gpu-rt)
+                                packages+=(vulkan-intel)
+                                packages+=(intel-media-driver)
+                                packages+=(libva-intel-driver)
+                                ;;
+                esac
+        fi
 done
 
 for module in /sys/module/*
 do
-    if [[ -f $module/refcnt ]]
-    then
-        case ${module##*/} in
-            snd_sof)
-                packages+=(sof-firmware)
-                ;;
-        esac
-    fi
+        if [[ -f $module/refcnt ]]
+        then
+                case ${module##*/} in
+                        snd_sof)
+                                packages+=(sof-firmware)
+                                ;;
+                esac
+        fi
 done
 
 if < /proc/cpuinfo grep AuthenticAMD
 then
-    packages+=(amd-ucode)
+        packages+=(amd-ucode)
 fi
 
 if < /proc/cpuinfo grep GenuineIntel
 then
-    packages+=(intel-ucode)
+        packages+=(intel-ucode)
 fi
 
 while ! pacstrap -K /mnt "${packages[@]}" - < packages
 do
-    if ! read -r
-    then
-        exit 1
-    fi
+        if ! read -r
+        then
+                exit 1
+        fi
 done
 
 # Generate an fstab file
