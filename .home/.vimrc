@@ -2,16 +2,16 @@ filetype indent on
 syntax off
 
 augroup enableSyntax
-    autocmd!
-    autocmd FileType dircolors syntax enable
+        autocmd!
+        autocmd FileType dircolors syntax enable
 augroup END
 
 augroup jumpCursor
-    autocmd!
-    autocmd BufReadPost *
-                \ if line("'\"") >= 1 && line("'\"") <= line("$")
-                \ | execute "normal! g`\""
-                \ | endif
+        autocmd!
+        autocmd BufReadPost *
+                                \ if line("'\"") >= 1 && line("'\"") <= line("$")
+                                \ | execute "normal! g`\""
+                                \ | endif
 augroup END
 
 " reset
@@ -38,7 +38,7 @@ set showmode
 set smartcase
 set smartindent
 set softtabstop=-1
-set tabstop=4
+set tabstop=8
 set timeout
 set timeoutlen=3000
 set ttimeout
