@@ -1,15 +1,15 @@
 if (( ($(date +"%s") - $(date +"%s" -r "$ZDOTDIR"/.zcompdump 2> /dev/null || echo 0)) > (12 * 60 * 60) ))
 then
-    compinit
+        compinit
 else
-    compinit -C
+        compinit -C
 fi
 
 if [[ -f ~/.dir_colors ]]
 then
-    eval "$(dircolors -b ~/.dir_colors)"
+        eval "$(dircolors -b ~/.dir_colors)"
 else
-    eval "$(dircolors -b)"
+        eval "$(dircolors -b)"
 fi
 
 # The strings given as the value of this style provide the names of the completer functions to use.
