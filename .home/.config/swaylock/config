@@ -11,7 +11,7 @@ show-keyboard-layout
 indicator-caps-lock
 
 # Turn the screen into the given color.
-color=000000FF
+color=2F4F4FFF
 
 # Set the color of the backspace highlight segments.
 bs-hl-color=000000FF
@@ -41,31 +41,43 @@ indicator-radius=100
 indicator-thickness=10
 
 # Set the color of the inside of the indicator.
-inside-color=000000FF
+inside-color=2F4F4FFF
 
 # Set the color of the inside of the indicator when cleared.
-inside-clear-color=000000FF
+inside-clear-color=2F4F4FFF
 
 # Set the color of the inside of the indicator when Caps Lock is active.
-inside-caps-lock-color=000000FF
+inside-caps-lock-color=2F4F4FFF
 
 # Set the color of the inside of the indicator when verifying.
-inside-ver-color=000000FF
+inside-ver-color=2F4F4FFF
 
 # Set the color of the inside of the indicator when invalid.
-inside-wrong-color=000000FF
+inside-wrong-color=2F4F4FFF
 
 # Set the background color of the box containing the layout text.
-layout-bg-color=000000FF
+layout-bg-color=2F4F4FFF
 
 # Set the color of the border of the box containing the layout text.
-layout-border-color=000000FF
+layout-border-color=2F4F4FFF
 
 # Set the color of the layout text.
-layout-text-color=F5F5DCFF
+layout-text-color=000000FF
 
-# Use the inside color for the line between the inside and ring.
-line-uses-inside
+# Set the color of the line between the inside and ring.
+line-color=2F4F4FFF
+
+# Set the color of the line between the inside and ring when cleared.
+line-clear-color=2F4F4FFF
+
+# Set the color of the line between the inside and ring when Caps Lock is active.
+line-caps-lock-color=2F4F4FFF
+
+# Set the color of the line between the inside and ring when verifying.
+line-ver-color=2F4F4FFF
+
+# Set the color of the line between the inside and ring when invalid.
+line-wrong-color=2F4F4FFF
 
 # Set the color of the ring of the indicator when typing or idle.
 ring-color=000000FF
@@ -86,16 +98,16 @@ ring-wrong-color=000000FF
 separator-color=000000FF
 
 # Set the color of the text.
-text-color=F5F5DCFF
+text-color=000000FF
 
 # Set the color of the text when cleared.
-text-clear-color=F5F5DCFF
+text-clear-color=000000FF
 
 # Set the color of the text when Caps Lock is active.
-text-caps-lock-color=F5F5DCFF
+text-caps-lock-color=000000FF
 
 # Set the color of the text when verifying.
-text-ver-color=F5F5DCFF
+text-ver-color=000000FF
 
 # Set the color of the text when invalid.
-text-wrong-color=F5F5DCFF
+text-wrong-color=000000FF
