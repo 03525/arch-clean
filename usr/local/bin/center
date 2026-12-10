@@ -14,17 +14,6 @@ menu () {
     pkill -x wmenu-run || wmenu-run "${options[@]}"
 }
 
-mike () {
-    case $1 in
-        t)
-            pamixer --default-source --toggle-mute
-            ;;
-    esac
-
-    pamixer --default-source --get-volume-human
-    pamixer --default-source --get-volume
-}
-
 reborn () {
     declare -A autostart=(
         [gammastep]="gammastep -P -m wayland"
