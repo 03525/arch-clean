@@ -15,20 +15,20 @@ ZLE_REMOVE_SUFFIX_CHARS=$';'
 
 for f in "${fpath[1]}"/**/*(^/:t)
 do
-    autoload -Uz "$f"
+        autoload -Uz "$f"
 done; unset f
 
 for f in "${fpath[1]}"/Zle/*(:t)
 do
-    zle -N "$f"
+        zle -N "$f"
 done; unset f
 
 for f in "${fpath[1]:h}"/*.zsh(n)
 do
-    . "$f"
+        . "$f"
 done; unset f
 
 for f in zsh-autosuggestions zsh-syntax-highlighting
 do
-    . /usr/share/zsh/plugins/"$f"/"$f".plugin.zsh
+        . /usr/share/zsh/plugins/"$f"/"$f".plugin.zsh
 done; unset f
