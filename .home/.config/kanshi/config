@@ -1,3 +1,10 @@
-profile {
-        output "Microstep MSI MP242C PB0M013201798" enable mode 1920x1080@60.000Hz position 0,0 scale 1 transform normal adaptive_sync off
-}
+#profile {
+#        output "make model serial" {
+#                enable|disable
+#                mode <width>x<height>@<rate>Hz
+#                position <x>,<y>
+#                scale <factor>
+#                transform <transform>
+#                adaptive_sync on|off
+#        }
+#}
