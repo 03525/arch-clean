@@ -1,6 +1,6 @@
 if [[ $- != *i* ]]
 then
-    return
+        return
 fi
 
 # The name of the file to which the command history is saved.
