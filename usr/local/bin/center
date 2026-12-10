@@ -1,50 +1,50 @@
 #!/bin/bash
 
 menu () {
-    options=(
-        -b
-        -i
-        -f "monospace Bold 10"
-        -N 2F4F4FFF
-        -n 000000FF
-        -S 000000FF
-        -s F5F5DCFF
-    )
+        options=(
+                -b
+                -i
+                -f "monospace Bold 10"
+                -N 2F4F4FFF
+                -n 000000FF
+                -S 000000FF
+                -s F5F5DCFF
+        )
 
-    pkill -x wmenu-run || wmenu-run "${options[@]}"
+        pkill -x wmenu-run || wmenu-run "${options[@]}"
 }
 
 reborn () {
-    declare -A autostart=(
-        [gammastep]="gammastep -P -m wayland"
-        [kanshi]="kanshi"
-        [mako]="mako"
-        [swayidle]="swayidle -w"
-    )
+        declare -A autostart=(
+                [gammastep]="gammastep -P -m wayland"
+                [kanshi]="kanshi"
+                [mako]="mako"
+                [swayidle]="swayidle -w"
+        )
 
-    for name in "${!autostart[@]}"
-    do
-        pkill -x "$name"
-        pidwait -x "$name"
-        swaymsg exec "${autostart[$name]}"
-    done
+        for name in "${!autostart[@]}"
+        do
+                pkill -x "$name"
+                pidwait -x "$name"
+                swaymsg exec "${autostart[$name]}"
+        done
 }
 
 volume () {
-    case $1 in
-        t)
-            pamixer --toggle-mute
-            ;;
-        d)
-            pamixer --decrease "${2:-10}" --allow-boost --set-limit=150
-            ;;
-        i)
-            pamixer --increase "${2:-10}" --allow-boost --set-limit=150
-            ;;
-    esac
+        case $1 in
+                t)
+                        pamixer --toggle-mute
+                        ;;
+                d)
+                        pamixer --decrease "${2:-10}" --allow-boost --set-limit=150
+                        ;;
+                i)
+                        pamixer --increase "${2:-10}" --allow-boost --set-limit=150
+                        ;;
+        esac
 
-    pamixer --get-volume-human
-    pamixer --get-volume
+        pamixer --get-volume-human
+        pamixer --get-volume
 }
 
 $1 "${@:2}"
