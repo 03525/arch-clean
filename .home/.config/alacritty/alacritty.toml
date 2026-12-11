@@ -13,15 +13,6 @@ history=100000
 [font.normal]
 family="monospace"
 
-[font.bold]
-style="Bold"
-
-[font.italic]
-style="Italic"
-
-[font.bold_italic]
-style="Bold Italic"
-
 [font]
 size=14.0
 
@@ -39,14 +30,14 @@ duration=0
 [selection]
 save_to_clipboard=false
 
-[cursor.style]
-shape="Block"
-
 [cursor]
-unfocused_hollow=true
+thickness=0.15
 
 [terminal]
 osc52="Disabled"
+
+[mouse]
+hide_when_typing=false
 
 [hints]
 enabled=[
