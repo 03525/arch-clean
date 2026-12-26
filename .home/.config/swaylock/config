@@ -11,7 +11,7 @@ show-keyboard-layout
 indicator-caps-lock
 
 # Turn the screen into the given color.
-color=2F4F4FFF
+color=333333FF
 
 # Set the color of the backspace highlight segments.
 bs-hl-color=000000FF
@@ -41,43 +41,43 @@ indicator-radius=100
 indicator-thickness=10
 
 # Set the color of the inside of the indicator.
-inside-color=2F4F4FFF
+inside-color=333333FF
 
 # Set the color of the inside of the indicator when cleared.
-inside-clear-color=2F4F4FFF
+inside-clear-color=333333FF
 
 # Set the color of the inside of the indicator when Caps Lock is active.
-inside-caps-lock-color=2F4F4FFF
+inside-caps-lock-color=333333FF
 
 # Set the color of the inside of the indicator when verifying.
-inside-ver-color=2F4F4FFF
+inside-ver-color=333333FF
 
 # Set the color of the inside of the indicator when invalid.
-inside-wrong-color=2F4F4FFF
+inside-wrong-color=333333FF
 
 # Set the background color of the box containing the layout text.
-layout-bg-color=2F4F4FFF
+layout-bg-color=333333FF
 
 # Set the color of the border of the box containing the layout text.
-layout-border-color=2F4F4FFF
+layout-border-color=333333FF
 
 # Set the color of the layout text.
 layout-text-color=000000FF
 
 # Set the color of the line between the inside and ring.
-line-color=2F4F4FFF
+line-color=333333FF
 
 # Set the color of the line between the inside and ring when cleared.
-line-clear-color=2F4F4FFF
+line-clear-color=333333FF
 
 # Set the color of the line between the inside and ring when Caps Lock is active.
-line-caps-lock-color=2F4F4FFF
+line-caps-lock-color=333333FF
 
 # Set the color of the line between the inside and ring when verifying.
-line-ver-color=2F4F4FFF
+line-ver-color=333333FF
 
 # Set the color of the line between the inside and ring when invalid.
-line-wrong-color=2F4F4FFF
+line-wrong-color=333333FF
 
 # Set the color of the ring of the indicator when typing or idle.
 ring-color=000000FF
