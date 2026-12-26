@@ -53,7 +53,7 @@ border-color=#2F4F4FFF
 border-radius=0
 
 # Set popup progress indicator color to color.
-progress-color=over #333333FF
+progress-color=over #111111FF
 
 # Show icons in notifications.
 icons=0
@@ -105,6 +105,9 @@ layer=overlay
 
 # Show notifications at the specified position on the output.
 anchor=bottom-right
+
+[urgency=low]
+default-timeout=2000
 
 [urgency=critical]
 border-color=#FF0000FF
