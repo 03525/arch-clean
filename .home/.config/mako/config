@@ -53,7 +53,7 @@ border-color=#2F4F4FFF
 border-radius=0
 
 # Set popup progress indicator color to color.
-progress-color=over #080808FF
+progress-color=over #006666FF
 
 # Show icons in notifications.
 icons=0
