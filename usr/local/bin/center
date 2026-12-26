@@ -43,12 +43,8 @@ volume () {
             ;;
     esac
 
-    options=(
-        -u low
-        -h string:x-canonical-private-synchronous:volume
-    )
-
-    notify-send "${options[@]}" "$(pamixer --get-volume-human)" "$(pamixer --get-volume)"
+    pamixer --get-volume-human
+    pamixer --get-volume
 }
 
 $1 "${@:2}"
