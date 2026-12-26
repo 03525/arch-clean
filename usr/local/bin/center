@@ -43,8 +43,16 @@ volume () {
             ;;
     esac
 
-    pamixer --get-volume-human
-    pamixer --get-volume
+    summary=$(pamixer --get-volume-human | tee /dev/tty)
+    body=$(pamixer --get-volume | tee /dev/tty)
+
+    options=(
+        -u low
+        -h string:x-canonical-private-synchronous:volume
+        -h int:value:"$body"
+    )
+
+    notify-send "${options[@]}" "$summary" "$body"
 }
 
 $1 "${@:2}"
