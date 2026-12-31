@@ -1,0 +1,53 @@
+general {
+    colors=false
+    interval=1
+    output_format="i3bar"
+}
+
+order+="cpu_usage"
+order+="memory"
+order+="volume master"
+order+="battery all"
+order+="time"
+order+="tztime localtime"
+
+battery all {
+    format="Battery: %percentage"
+    format_down=""
+    format_percentage="%3.0f%s"
+    last_full_capacity=true
+    path="/sys/class/power_supply/BAT%d/uevent"
+}
+
+cpu_usage {
+    format="CPU: %usage"
+    format_above_degraded_threshold="CPU: %usage"
+    format_above_threshold="CPU: %usage"
+    align="left"
+    min_width="CPU: 100%"
+}
+
+memory {
+    format="Memory: %percentage_used"
+    format_degraded="Memory: %percentage_used"
+    memory_used_method="memavailable"
+    align="left"
+    min_width="Memory: 100.0%"
+}
+
+time {
+    format="Date: %d %a %m %b"
+}
+
+tztime localtime {
+    format="Time: %H:%M:%S"
+    hide_if_equals_localtime=false
+}
+
+volume master {
+    device="default"
+    format="Level: %volume"
+    format_muted="Muted: %volume"
+    align="left"
+    min_width="Level: 100%"
+}
