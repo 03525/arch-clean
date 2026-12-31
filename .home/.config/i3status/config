@@ -36,7 +36,7 @@ memory {
 }
 
 time {
-    format="Date: %e %b %Y %a"
+    format="%a: %d.%m.%y"
 }
 
 tztime localtime {
